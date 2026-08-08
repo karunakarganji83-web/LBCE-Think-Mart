@@ -1,0 +1,143 @@
+const express = require("express");
+const app = express();
+const PORT = 5000;
+const MONGODB_URI = "mongodb://localhost:27017/ThinkMart";
+const mongoose = require("mongoose");
+
+app.use(express.json());
+
+//database connection configuration
+mongoose
+  .connect(MONGODB_URI)
+  .then(() => {
+    console.log("DB connected Successfully 😊");
+  })
+  .catch((err) => {
+    console.log("Failed to Connect DB 😥", err);
+  });
+
+//Define User Schema
+const userSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  email: { type: String, required: true, unique: true },
+  password: { type: String, required: true },
+  phoneNo: { type: Number, required: true, unique: true },
+  address: { type: String, required: true },
+  role: { type: String, required: true },
+},{timestamps:true});
+//defining user Model
+const Users = mongoose.model("users", userSchema);
+
+//API's (HTTP methods)
+/*
+    1. add Users                -> post HTTP method 
+    2. get all Users            -> get HTTP method 
+    3. delete user              -> delete HTTP method
+    4. update all user details  -> put HTTP method
+    5. forget password          -> patch HTTP method
+    6. filter details           -> query HTTP method         ->
+    
+    http://localhost:5000/users?name="ravi" && email="ravi@gmail.com"&&role="developer"&&phoneNo=98745612320
+    */
+
+// 1. add Users                -> post HTTP method
+app.post("/add-user", async (req, res) => {
+  try {
+    const userDetails = req.body;
+    await Users.insertOne(userDetails);
+    res.status(200).json({ message: "user added successfully" });
+  } catch (err) {
+    res.status(500).json({ message: "internal server error" });
+    console.log(err); 
+  }
+});
+
+//  2. get all Users            -> get HTTP method
+app.get("/get-users",async(req,res)=>{
+    try {
+      const foundUsers=await Users.find();
+      if(foundUsers.length==0){
+        res.status(501).json({message:"users not found"})
+      }
+      res.status(200).json({message:"data fetch successfully",foundUsers})
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({message:"server error"})
+    }
+})
+
+
+
+//   3. delete user              -> delete HTTP method 
+app.delete("/delete-user/:email",async(req,res)=>{
+    try {
+      const deletedUser= await Users.findOneAndDelete({email:req.params.email});
+      res.status(200).json({deletedUser})
+
+    } catch (error) {
+        res.status(500).json({message:"failed to delete"})
+        console.log(error);
+    }
+})
+
+// 4. update all user details  -> put HTTP method
+app.put("/update-user/:id",async(req,res)=>{
+    try {
+      const updatedUser=await Users.findByIdAndUpdate(req.params.id , req.body ,{new:true})
+      res.status(200).json({message:"updated successfully",updatedUser})
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({message:"failed to update details"})
+    }
+})
+
+//  5. forget password          -> patch HTTP method 
+app.patch("/user/:email",async(req,res)=>{
+    try {
+       const result=await Users.updateOne({email:req.params.email} , {$set:{password:req.body.password}})
+       res.status(200).json({result})   
+    } catch (error) {
+        console.log(error);
+        res.status(500).json("failed to forget password")
+    }
+}) 
+
+
+//  6. filter details           -> get HTTP method  
+app.get()
+
+
+app.listen(PORT, () => {
+  console.log("Server running on Port :", PORT);
+});
+
+
+
+
+
+
+
+
+const stdDetails = {
+  name: "ravi",
+  fee: 50000,
+  course: "MERN Full Stack",
+  skills: ["html", "css", "js"],
+};
+
+const { name, fee, course, skills } = stdDetails;
+
+console.log(name);
+console.log(fee);
+console.log(course);
+console.log(skills);
+
+const arr=[10,20,30,4,50]
+const arr1=new Array(10,20,30,4,50)
+
+const [a,b,c,d] =arr
+console.log(a);
+console.log(b);
+console.log(c);
+
+

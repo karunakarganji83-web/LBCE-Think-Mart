@@ -1,0 +1,78 @@
+MongoDB : 
+----------
+    retrieve Data from Collection : 
+    --------------------------------
+        1. findOne()
+            ->findOne() is used to retrieve only one document from the Collection 
+            Syntax :    
+                db.CollectionName.findOne({filtered fields})
+                
+        2. find()
+            ->find() is used to retrieve all documents from the Collection 
+            Syntax :    
+                db.CollectionName.find({filtered fields})
+
+
+    Projections: 
+    ------------
+        ->Projections are used to project required fields from document
+                Syntax: 
+                db.CollectionName.find({filtered fields},{projected query} )
+                db.CollectionName.findOne({filtered fields},{projected query} )
+
+
+
+
+Update Query : 
+--------------
+    1. updateOne () 
+    2. updateMany()
+
+
+    update operators: 
+     1. $set 
+     2. $unset 
+     3. $rename 
+     4. $pop   <- remove element from the array      [1, -1]
+     5. $push  <- insert new element in array at the last 
+     6. $pull   <- remove element from the array 
+     7. $addToSet   <- insert new element in array  (not allow duplicates)
+
+
+Aggregate Pipeline Operators : 
+-------------------------------
+    1. $match 
+    2. $group 
+    3. $sum 
+    4. $min
+    5. $max 
+    6. $avg 
+    7. $limit
+    8. $sort 
+    9. $project 
+    10. $lookup 
+    11. $unwind
+
+
+
+
+
+    3. findOneAndUpdate()
+    4. findByIdAndUpdate()
+
+
+
+
+Modules: 
+----------
+    1. users                ->
+    2. products 
+    3. orders 
+    4. carts 
+    5. transactions 
+
+
+
+
+
+
